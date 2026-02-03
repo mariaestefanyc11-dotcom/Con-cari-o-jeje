@@ -1,0 +1,158 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(180deg, #e7edff, #fff1f6);
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+/* ===== Fondo animado ===== */
+.fondo-animaciones {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 🚓 Carritos verdes recorriendo toda la pantalla */
+.carros::before {
+  content: "🚔   🚔   🚔   🚔   🚔";
+  position: absolute;
+  top: 20%;
+  left: -150%;
+  font-size: 36px;
+  opacity: 0.6;
+  animation: carrosDerecha 14s linear infinite;
+}
+
+.carros::after {
+  content: "🚔   🚔   🚔   🚔";
+  position: absolute;
+  top: 65%;
+  right: -150%;
+  font-size: 32px;
+  opacity: 0.5;
+  animation: carrosIzquierda 18s linear infinite;
+}
+
+@keyframes carrosDerecha {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(300vw); }
+}
+
+@keyframes carrosIzquierda {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-300vw); }
+}
+
+/* 💙 Corazones azul claro por toda la pantalla */
+.corazones::before {
+  content: "💙 💙 💙 💙 💙 💙 💙";
+  position: absolute;
+  bottom: -30%;
+  width: 100%;
+  text-align: center;
+  font-size: 22px;
+  opacity: 0.35;
+  animation: corazonesSubir 12s linear infinite;
+}
+
+.corazones::after {
+  content: "💙 💙 💙 💙 💙";
+  position: absolute;
+  bottom: -35%;
+  width: 100%;
+  text-align: center;
+  font-size: 18px;
+  opacity: 0.25;
+  animation: corazonesSubir 18s linear infinite;
+  animation-delay: 6s;
+}
+
+@keyframes corazonesSubir {
+  0%   { transform: translateY(0); opacity: 0; }
+  20%  { opacity: 0.4; }
+  100% { transform: translateY(-150vh); opacity: 0; }
+}
+
+/* ===== Libro ===== */
+.contenedor {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.libro {
+  width: 90%;
+  max-width: 400px;
+  height: 80vh;
+  background: #fff;
+  border-radius: 34px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 30px 65px rgba(0,0,0,0.3);
+}
+
+/* imagen */
+.libro img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.libro.anim-next img {
+  transform: translateX(-40px);
+  opacity: 0;
+}
+
+.libro.anim-prev img {
+  transform: translateX(40px);
+  opacity: 0;
+}
+
+/* overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.15),
+    rgba(255,255,255,0.35)
+  );
+}
+
+/* tarjeta texto */
+.tarjeta {
+  position: absolute;
+  bottom: 30px;
+  left: 20px;
+  right: 20px;
+  background: rgba(255,255,255,0.97);
+  padding: 24px;
+  border-radius: 26px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.tarjeta p {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.6;
+  text-align: center;
+  color: #3b3f6b;
+}
+
+/* hints */
+.hint {
+  position: fixed;
+  bottom: 18px;
+  font-size: 22px;
+  opacity: 0.35;
+  z-index: 3;
+}
+.hint.izquierda { left: 18px; }
+.hint.derecha { right: 18px; }
